@@ -12,7 +12,7 @@ export default function AddTripOverlay({ onClose, onAdd }) {
         travellers: [],
     });
 
-    // 🔹 Validazione URL semplice
+    // Validazione URL semplice
     const isValidUrl = (string) => {
         try {
             new URL(string);
@@ -25,7 +25,7 @@ export default function AddTripOverlay({ onClose, onAdd }) {
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        // 🔸 Validazione campi
+        // Validazione campi
         if (!newTrip.name.trim() || !newTrip.duration.trim()) {
             toast.error("Compila nome e durata del viaggio!", {
                 position: "bottom-center",
@@ -46,22 +46,22 @@ export default function AddTripOverlay({ onClose, onAdd }) {
             return;
         }
 
-        // 🔹 Crea nuovo viaggio
+        // Crea nuovo viaggio
         const createdTrip = {
             id: Date.now(),
             ...newTrip,
         };
 
-        // 🔹 Salva anche in localStorage
+        // Salva anche in localStorage
         try {
             const existingTrips = JSON.parse(localStorage.getItem("trips")) || [];
             const updatedTrips = [...existingTrips, createdTrip];
             localStorage.setItem("trips", JSON.stringify(updatedTrips));
         } catch (err) {
-            console.error("❌ Errore nel salvataggio su localStorage:", err);
+            console.error("Errore nel salvataggio su localStorage:", err);
         }
 
-        // 🔹 Aggiorna stato globale e mostra toast
+        // Aggiorna stato globale e mostra toast
         onAdd(createdTrip);
         toast.success("Viaggio aggiunto con successo!", {
             position: "bottom-center",
@@ -70,7 +70,7 @@ export default function AddTripOverlay({ onClose, onAdd }) {
             theme: "dark",
         });
 
-        // 🔹 Reset form e chiudi
+        // Reset form e chiudi
         setNewTrip({
             name: "",
             duration: "",
@@ -81,7 +81,7 @@ export default function AddTripOverlay({ onClose, onAdd }) {
         handleClose();
     };
 
-    // 🔹 Chiusura con animazione
+    // Chiusura con animazione
     const handleClose = () => {
         setIsClosing(true);
         setTimeout(() => {
@@ -142,7 +142,7 @@ export default function AddTripOverlay({ onClose, onAdd }) {
                 </div>
             </div>
 
-            {/* 🔹 Toast container interno */}
+            {/* Toast container interno */}
             <ToastContainer
                 position="bottom-center"
                 autoClose={2000}

@@ -54,7 +54,7 @@ export default function AddTravellerOverlay({ onClose, onAdd }) {
         setTimeout(() => {
             onClose();
             setIsClosing(false);
-        }, 300);
+        }, 1000);
     };
 
     return (
